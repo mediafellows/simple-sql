@@ -24,28 +24,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: [2.7, 3.1]
-        activerecord: [">= 5, < 6", ">= 6, < 7", ">= 7, < 7.1"]
-        pg: ["~> 0.2", "~> 1.4"]
-        exclude:
-          - activerecord: ">= 5, < 6"
-            ruby: 3.1
-            pg: "~> 0.2"
-          - activerecord: ">= 5, < 6"
-            ruby: 3.1
-            pg: "~> 1.4"
-          - activerecord: ">= 6, < 7"
-            ruby: 3.1
-            pg: "~> 0.2"
-          - activerecord: ">= 7, < 7.1"
-            ruby: 3.1
-            pg: "~> 0.2"
-          - activerecord: ">= 6, < 7"
-            ruby: 2.7
-            pg: "~> 0.2"
-          - activerecord: ">= 7, < 7.1"
-            ruby: 2.7
-            pg: "~> 0.2"
+        ruby: [3.4, 4.0]
+        activerecord: [">= 8, < 8.1", ">= 8.1, < 8.2"]
+        pg: ["~> 1.4"]
     env:
       SIMPLE_SQL_ACTIVERECORD_SPECS: "${{ matrix.activerecord }}"
       SIMPLE_SQL_PG_SPECS: "${{ matrix.pg }}"
@@ -54,7 +35,7 @@ jobs:
       PG_PORT: 5432
     steps:
       - name: Clone repo into CI env
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Ruby and bundler and bundle project
         uses: ruby/setup-ruby@v1
