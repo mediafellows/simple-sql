@@ -35,7 +35,7 @@ class Simple::SQL::Connection
     # - table_name - the name of the table
     # - columns - name of columns, as Array[String] or Array[Symbol]
     #
-    # rubocop:disable Layout/LineLength
+    # rubocop:disable-next Layout/LineLength
     def initialize(connection, table_name, columns, on_conflict, into)
       expect! on_conflict => CONFICT_HANDLING.keys
       raise ArgumentError, "Cannot insert a record without attributes" if columns.empty?
@@ -60,7 +60,6 @@ class Simple::SQL::Connection
 
       @sql = "INSERT INTO #{table_name} (#{cols.join(',')}) VALUES(#{vals.join(',')}) #{CONFICT_HANDLING[on_conflict]} RETURNING #{returning}"
     end
-    # rubocop:enable Layout/LineLength
 
     def insert(records:)
       @connection.transaction do

@@ -58,7 +58,7 @@ class Simple::SQL::Connection
     end
 
     def _custom_type_name(_ftype, _fmod, pg_type_name)
-      "UNKNWON #{pg_type_name.inspect}".to_sym
+      :"UNKNWON #{pg_type_name.inspect}"
     end
   end
 end

@@ -1,5 +1,4 @@
 # rubocop:disable Metrics/AbcSize
-# rubocop:disable Metrics/CyclomaticComplexity
 
 # module to determine database configuration
 module Simple::SQL::Config
@@ -20,7 +19,7 @@ module Simple::SQL::Config
     config[:port] = uri.port if uri.port
     config[:user] = uri.user if uri.user
     config[:password] = uri.password if uri.password
-    config[:sslmode] = uri.scheme == "postgress" || uri.scheme == "postgresqls" ? "require" : "prefer"
+    config[:sslmode] = %w[postgress postgresqls].include?(uri.scheme) ? "require" : "prefer"
     config
   end
 

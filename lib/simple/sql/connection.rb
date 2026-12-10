@@ -1,7 +1,6 @@
-# rubocop:disable Lint/EmptyClass
+# rubocop:disable-next Lint/EmptyClass
 class Simple::SQL::Connection
 end
-# rubocop:enable Lint/EmptyClass
 
 require "pg"
 require "active_record"
@@ -61,5 +60,6 @@ class Simple::SQL::Connection
   end
 
   extend Forwardable
+
   delegate [:wait_for_notify] => :raw_connection
 end

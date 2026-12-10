@@ -1,5 +1,6 @@
 require "forwardable"
 require "logger"
+require "ostruct"
 require "expectation"
 
 require_relative "sql/version"
@@ -18,6 +19,7 @@ module Simple
     extend self
 
     extend Forwardable
+
     delegate [:ask, :all, :each, :exec, :locked, :lock!, :print, :transaction, :wait_for_notify, :estimate_cost] => :default_connection
     delegate [:reflection] => :default_connection
     delegate [:duplicate] => :default_connection
