@@ -13,7 +13,6 @@ module Simple::SQL::MonkeyPatches
   end
 end
 
-# rubocop:disable Lint/DuplicateMethods
 case ActiveRecord.gem_version.to_s
 when /^4/
   :nop
@@ -52,4 +51,3 @@ when /^6/
     end
   end
 end
-# rubocop:enable Lint/DuplicateMethods

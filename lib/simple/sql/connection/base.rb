@@ -79,14 +79,13 @@ class Simple::SQL::Connection
   # - <tt>Simple::SQL.ask "SELECT id, email FROM users WHERE email=$?", "foo@local"</tt>
   #   returns an array <tt>[ <id>, <email> ]</tt> (or +nil+)
   #
-  # rubocop:disable Lint/UnreachableLoop
+  # rubocop:disable-next Lint/UnreachableLoop
   def ask(sql, *args, into: nil)
     catch(:ok) do
       each(sql, *args, into: into) { |row| throw :ok, row }
       nil
     end
   end
-  # rubocop:enable Lint/UnreachableLoop
 
   # returns an Array [min_cost, max_cost] based on the database's estimation
   def estimate_cost(sql, *args)

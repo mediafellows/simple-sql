@@ -38,6 +38,7 @@ module Simple
       public
 
       extend Forwardable
+
       delegate [:debug, :info, :warn, :error, :fatal] => :logger
 
       def slow_query_treshold

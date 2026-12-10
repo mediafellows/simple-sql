@@ -1,4 +1,4 @@
-require_relative "./immutable"
+require_relative "immutable"
 require "simple/immutable"
 
 module Simple::SQL::Helpers::RowConverter

@@ -5,7 +5,7 @@ describe "Simple::SQL.search" do
     1.upto(10).map do |i|
       metadata = { user_id_squared: i * i, id_string: "user-#{i}", even_str: i.even? ? "yes" : "no" }
       metadata[:odd] = true if i.odd?
-      metadata[:always_odd] = i.odd? ? true : nil # always_even is always set, in contrast to odd
+      metadata[:always_odd] = i.odd? || nil # always_even is always set, in contrast to odd
       create(:user, role_id: i, metadata: metadata)
     end
   end

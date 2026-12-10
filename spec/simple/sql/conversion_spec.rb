@@ -47,11 +47,11 @@ describe "Simple::SQL conversions" do
 
   describe "arra conversions" do
     it "works with strings" do
-      expects  %w[foo bar], 'SELECT $1::varchar[]', %w[foo bar]
+      expects %w[foo bar], 'SELECT $1::varchar[]', %w[foo bar]
 
       # test escaping
-      expects  ["foo", "foo'bar\"baz"], 'SELECT $1::varchar[]', ["foo", "foo'bar\"baz"]
-      expects  [], 'SELECT $1::varchar[]', []
+      expects ["foo", "foo'bar\"baz"], 'SELECT $1::varchar[]', ["foo", "foo'bar\"baz"]
+      expects [], 'SELECT $1::varchar[]', []
     end
   end
 end

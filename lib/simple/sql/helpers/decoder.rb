@@ -4,7 +4,7 @@ require "time"
 module Simple::SQL::Helpers::Decoder
   extend self
 
-  # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Style/MultipleComparison
+  # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Style/MultipleComparison
   def decode_value(type, s)
     case type
     when :unknown                       then s
@@ -28,7 +28,6 @@ module Simple::SQL::Helpers::Decoder
       s
     end
   end
-  # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Style/MultipleComparison
 
   require "pg_array_parser"
   extend PgArrayParser
@@ -107,12 +106,12 @@ module Simple::SQL::Helpers::Decoder
     H = ::Simple::SQL::Helpers
 
     def initialize(column_info)
-      super(column_info)
+      super
       @field_names = H.pluck(column_info, :name)
     end
 
     def decode(row)
-      decoded_row = super(row)
+      decoded_row = super
       @field_names.zip(decoded_row).to_h
     end
   end
