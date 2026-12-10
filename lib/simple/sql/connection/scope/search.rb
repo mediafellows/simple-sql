@@ -90,7 +90,7 @@ module Simple::SQL::Connection::Scope::Search
     # i.e. we check for non-existing columns and columns that exist but have a
     # value of null (i.e. column->'key' IS NULL).
     empty_filters, filters = filters.partition { |key, value| empty_filter?(key, value) }
-    empty_filters.each_key do |key|
+    empty_filters.to_h.each_key do |key|
       scope = scope.where("(NOT #{dynamic_column} ? '#{key}' OR #{dynamic_column} @> '#{::JSON.generate(key => nil)}'::jsonb)")
     end
 

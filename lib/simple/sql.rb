@@ -1,5 +1,6 @@
 require "forwardable"
 require "logger"
+require "ostruct"
 require "expectation"
 
 require_relative "sql/version"
